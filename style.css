@@ -125,3 +125,9 @@ html{background:transparent}
 #welcome .w3{font-size:15px;color:var(--mut);margin-top:10px;animation:wp 1.6s ease-in-out infinite}
 #welcome .w4{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));background:var(--card2);color:var(--acc2);border:1px solid var(--line);border-radius:20px;padding:10px 28px;font-size:15px}
 @keyframes wp{50%{opacity:.35}}
+.mp .no{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;line-height:1;padding:0 .2em;vertical-align:middle;text-align:center;direction:ltr;unicode-bidi:isolate;min-width:1.9em;height:1.9em;font-variant-numeric:normal}
+
+.mp .no.n3{font-size:.36em;padding:0}
+.no.n3{font-size:calc(var(--fs)*.34)}
+.mp .no.n3{min-width:2.43em;height:2.43em}
+.mp .no.n3{padding-top:.18em}

@@ -1,4 +1,4 @@
-var C='mushaf-ali-v9';
+var C='mushaf-ali-v10';
 var F=['./','index.html','style.css','app.js','meta.json','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','quran.json','en.json','tafsir.json','AmiriQuran.ttf','welcome.mp3'];
 self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return Promise.all(F.map(function(u){return c.add(new Request(u,{cache:'reload'})).catch(function(){})}))}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
