@@ -98,3 +98,7 @@ body.rd .foot{margin:1px 0 2px;font-size:11px;line-height:12px}
 
 #title,.hl span,.row .nm b,.strip,.surahhead .a{font-family:'AmiriQ','Amiri',serif}
 .hl span{font-size:13px}
+
+.mp .ay{padding:0;border:0;border-radius:6px;display:inline}
+.mt{word-spacing:.1em}
+.mp .no{display:inline-block;vertical-align:middle;font-size:.46em;min-width:1.9em;height:1.9em;line-height:1.8em;text-align:center;margin:0 .35em;border:1px solid var(--acc);border-radius:50%;font-family:sans-serif}

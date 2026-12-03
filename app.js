@@ -47,10 +47,10 @@ function fit(){var mw=$('#mw'),mp=$('#mp');if(!mw||!mp)return;mw.classList.remov
 if(st.fit===false){mp.style.fontSize=st.fs+'px';mp.style.setProperty('--lh','2.1');mw.style.overflowY='auto';return}
 mw.style.overflowY='hidden';var H=mw.clientHeight;if(H<50)return;
 function hh(fs,lh){mp.style.fontSize=fs+'px';mp.style.setProperty('--lh',lh);return mp.scrollHeight}
-var lh=1.8,lo=11,hi=46,k;for(k=0;k<14;k++){var mid=(lo+hi)/2;if(hh(mid,lh)<=H)lo=mid;else hi=mid}
+var lh=2.25,lo=11,hi=46,k;for(k=0;k<14;k++){var mid=(lo+hi)/2;if(hh(mid,lh)<=H)lo=mid;else hi=mid}
 var fs=lo;hh(fs,lh);
-if(fs>=45){mp.style.setProperty('--lh','2.4');mp.style.fontSize='34px';if(mp.scrollHeight>H)hh(fs-8,2.2);mw.classList.add('cen');return}
-var a=lh,b=3.4;for(k=0;k<12;k++){var m=(a+b)/2;if(hh(fs,m)<=H)a=m;else b=m}
+if(fs>=45){mp.style.setProperty('--lh','2.4');mp.style.fontSize='34px';if(mp.scrollHeight>H)hh(fs-8,2.25);mw.classList.add('cen');return}
+var a=lh,b=3.2;for(k=0;k<12;k++){var m=(a+b)/2;if(hh(fs,m)<=H)a=m;else b=m}
 hh(fs,a)}
 function closeSheet(){var d=$('#sheet');d.style.display='none';document.querySelectorAll('.ay.sel').forEach(function(x){x.classList.remove('sel')})}
 function openSheet(s,a){cur.tapped={s:s,a:a};document.querySelectorAll('.ay.sel').forEach(function(x){x.classList.remove('sel')});var e=document.getElementById('a'+s+'_'+a);if(e)e.classList.add('sel');
