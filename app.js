@@ -22,8 +22,8 @@ function pageOf(s,a){var P=meta.pages,lo=0,hi=P.length-1;while(lo<hi){var m=(lo+
 function juzOf(s,a){var J=meta.juz,r=1;for(var i=0;i<J.length;i++){if(J[i][0]<s||(J[i][0]===s&&J[i][1]<=a))r=i+1}return r}
 var pgStart={};
 function nav(){var items=[['home','📖',t('read')],['index','☰',t('index')],['search','🔍',t('search')],['duas','🤲',t('duas')],['settings','⚙️',t('set')]];$('#nav').innerHTML=items.map(function(i){return '<button data-p="'+i[0]+'" class="'+(page===i[0]?'on':'')+'"><span>'+i[1]+'</span>'+i[2]+'</button>'}).join('');$('#nav').querySelectorAll('button').forEach(function(b){b.onclick=function(){go(b.dataset.p)}})}
-function go(p,arg){page=p;nav();window.scrollTo(0,0);var v=$('#view');$('#btnMark').style.visibility=(p==='surah')?'visible':'hidden';$('#btnBack').textContent=(p==='surah'||p==='khatm')?'‹':'☰';
-if(p==='home')home();else if(p==='index')index();else if(p==='search')searchV();else if(p==='duas')duas();else if(p==='settings')settings();else if(p==='about')about();else if(p==='surah')surah(arg.s,arg.a);else if(p==='khatm')khatm();
+function go(p,arg){if(p!=='surah'&&$('#pager'))$('#pager').style.display='none';page=p;nav();window.scrollTo(0,0);var v=$('#view');$('#btnMark').style.visibility=(p==='surah')?'visible':'hidden';$('#btnBack').textContent=(p==='surah'||p==='khatm')?'‹':'☰';
+if(p==='home')home();else if(p==='index')index();else if(p==='search')searchV();else if(p==='duas')duas();else if(p==='settings')settings();else if(p==='about')about();else if(p==='surah'){surah(arg.s,arg.a);return}else if(p==='khatm')khatm();
 $('#title').textContent={home:t('app'),index:t('index'),search:t('search'),duas:t('duas'),settings:t('set'),about:t('about'),khatm:t('khatm')}[p]||sn(cur&&cur.s)}
 function home(){var v=$('#view'),h='<div class="card hero"><h2>'+t('app')+'</h2><div>'+(st.lang==='ar'?'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ':'In the name of Allah, the Most Gracious, the Most Merciful')+'</div></div>';
 var m=st.mark,l=st.last;
@@ -38,24 +38,30 @@ else if(tab==='juz')h+=meta.juz.map(function(j,i){return '<div class="row" data-
 else h+=meta.pages.map(function(p,i){return '<div class="row" data-s="'+p[0]+'" data-a="'+p[1]+'"><div class="num">'+num(i+1)+'</div><div class="nm"><small>'+sn(p[0])+' · '+num(p[1])+'</small></div><div class="pg">'+t('juzW')+' '+num(juzOf(p[0],p[1]))+'</div></div>'}).join('');
 v.innerHTML=h+foot();v.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){tab=b.dataset.t;index()}});v.querySelectorAll('.row').forEach(function(r){r.onclick=function(){go('surah',{s:+r.dataset.s,a:+r.dataset.a})}})}
 function needAll(){return Promise.all([D.q||load('quran.json').then(function(x){D.q=x}),D.en||load('en.json').then(function(x){D.en=x})])}
-function ayHtml(s,i,withTf){var q=D.q[s-1][i-1],p=pageOf(s,i),h='',first=meta.pages[p-1][0]===s&&meta.pages[p-1][1]===i;
-if(first)h+='<div class="pgdiv">'+t('page')+' '+num(p)+' · '+t('juzW')+' '+num(juzOf(s,i))+'</div>';
-var isM=st.mark&&st.mark.s===s&&st.mark.a===i;
-h+='<div class="ay'+(isM?' mark':'')+'" data-s="'+s+'" data-a="'+i+'" id="a'+i+'"><div class="ar">'+q+'<span class="no">'+num(i)+'</span></div>'+(st.en?'<div class="en">'+esc(D.en[s-1][i-1])+'</div>':'')+'<div class="tfbox"></div></div>';return h}
-function surah(s,a){cur={s:s,a:a||1};var v=$('#view');v.innerHTML='<p class="note">…</p>';needAll().then(function(){var m=meta.surahs[s-1],h='<div class="surahhead"><div class="a">'+m.ar+'</div><small>'+m.en+' · '+num(m.c)+' '+t('ayas')+'</small></div>';
-if(s!==1&&s!==9)h+='<div class="bsm">'+D.q[0][0]+'</div>';
-for(var i=1;i<=m.c;i++)h+=ayHtml(s,i);
-h+='<div class="nav2">'+(s>1?'<button class="btn ghost" id="pv">'+t('prev')+'</button>':'')+(s<114?'<button class="btn" id="nx">'+t('next')+'</button>':'<button class="btn" id="kh">'+t('khatm')+'</button>')+'</div>'+foot();
-v.innerHTML=h;$('#title').textContent=sn(s);
+function pageRange(p){var a0=meta.pages[p-1],en=meta.pages[p]||[115,1],out=[],s=a0[0],a=a0[1];while(s<115&&!(s===en[0]&&a===en[1])){out.push([s,a]);a++;if(a>meta.surahs[s-1].c){s++;a=1}}return out}
+function typ(m){return st.lang==='ar'?(m.t==='Meccan'?'مكية':'مدنية'):(m.t==='Meccan'?'Meccan':'Medinan')}
+function ayHtml(s,i){var q=D.q[s-1][i-1],isM=st.mark&&st.mark.s===s&&st.mark.a===i;
+return '<div class="ay'+(isM?' mark':'')+'" data-s="'+s+'" data-a="'+i+'" id="a'+s+'_'+i+'"><div class="ar">'+q+'<span class="no">'+num(i)+'</span></div>'+(st.en?'<div class="en">'+esc(D.en[s-1][i-1])+'</div>':'')+'<div class="tfbox"></div></div>'}
+function surah(s,a){needAll().then(function(){showPage(pageOf(s,a||1),{s:s,a:a||1})})}
+function pagerHtml(){var p=cur.p;return '<button class="btn ghost" id="pp"'+(p<=1?' disabled':'')+'>›</button><button class="pgn" id="pj">'+t('page')+' '+num(p)+' / '+num(604)+'</button><button class="btn" id="pn">‹</button>'}
+function showPage(p,focus){cur={p:p};var v=$('#view'),R=pageRange(p),f=R[0];cur.s=f[0];cur.a=f[1];page='surah';nav();$('#btnMark').style.visibility='visible';$('#btnBack').textContent='‹';
+var m0=meta.surahs[f[0]-1],j=juzOf(f[0],f[1]);
+var h='<div class="strip"><b>'+sn(f[0])+'</b> · '+(st.lang==='ar'?'رقم ':'No. ')+num(f[0])+' · '+num(m0.c)+' '+t('ayas')+' · '+typ(m0)+' · '+t('juzW')+' '+num(j)+'</div>';
+R.forEach(function(x){var s=x[0],a=x[1];if(a===1){var m=meta.surahs[s-1];h+='<div class="surahhead"><div class="a">'+m.ar+'</div><small>'+m.en+'</small><div class="meta"><span>'+(st.lang==='ar'?'ترتيبها ':'No. ')+num(s)+'</span><span>'+num(m.c)+' '+t('ayas')+'</span><span>'+typ(m)+'</span></div></div>';if(s!==1&&s!==9)h+='<div class="bsm">'+D.q[0][0]+'</div>'}h+=ayHtml(s,a)});
+h+=foot();v.innerHTML=h;$('#title').textContent=sn(f[0]);
 v.querySelectorAll('.ay').forEach(function(e){e.onclick=function(){ayTap(e)}});
-if($('#pv'))$('#pv').onclick=function(){go('surah',{s:s-1,a:1})};if($('#nx'))$('#nx').onclick=function(){go('surah',{s:s+1,a:1})};if($('#kh'))$('#kh').onclick=function(){go('khatm')};
-st.last={s:s,a:a||1};save();
-if(a&&a>1){var e=$('#a'+a);if(e)e.scrollIntoView({block:'center'})}})}
+var pg=$('#pager');pg.innerHTML=pagerHtml();pg.style.display='flex';$('#pp').onclick=prevPage;$('#pn').onclick=nextPage;$('#pj').onclick=function(){var n=parseInt(String(prompt(t('page')+' (1-604)',p)||'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)}),10);if(n>=1&&n<=604)showPage(n)};
+st.last={s:f[0],a:f[1]};save();window.scrollTo(0,0);
+if(focus&&focus.a){var e=document.getElementById('a'+focus.s+'_'+focus.a);if(e){e.scrollIntoView({block:'center'});e.style.outline='2px solid var(--acc2)';setTimeout(function(){e.style.outline=''},1800)}}}
+function juzMsg(done,next,last){var d=$('#juzmsg');var ar=st.lang==='ar';d.innerHTML='<div class="jbox"><div class="j1">'+(ar?'خلصت الجزء '+num(done):'You finished Juz '+num(done))+' ✨</div>'+(last?'<div class="j2">'+(ar?'ما شاء الله، ختمت القرآن الكريم 🤍':'MashaAllah, you completed the Quran 🤍')+'</div><button class="btn" id="jk">'+t('khatm')+'</button>':'<div class="j2">'+(ar?'أنت دلوقتي في الجزء '+num(next):'You are now in Juz '+num(next))+'</div><button class="btn" id="jo">'+(ar?'تابع':'Continue')+'</button>')+'</div>';d.style.display='flex';var close=function(){d.style.display='none'};if($('#jo'))$('#jo').onclick=close;if($('#jk'))$('#jk').onclick=function(){close();go('khatm')};d.onclick=function(e){if(e.target===d&&!last)close()}}
+function firstOf(p){return meta.pages[p-1]}
+function nextPage(){var p=cur.p;if(p>=604){juzMsg(30,31,true);return}var a=juzOf(firstOf(p)[0],firstOf(p)[1]),b=juzOf(firstOf(p+1)[0],firstOf(p+1)[1]);showPage(p+1);if(b!==a)juzMsg(a,b,false)}
+function prevPage(){if(cur.p>1)showPage(cur.p-1)}
+(function(){var x0,y0;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});document.addEventListener('touchend',function(e){if(page!=='surah'||!cur||$('#juzmsg').style.display==='flex')return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>70&&Math.abs(dy)<50){if(dx>0)nextPage();else prevPage()}},{passive:true})})();
 function ayTap(e){var s=+e.dataset.s,a=+e.dataset.a,box=e.querySelector('.tfbox');if(box.innerHTML){box.innerHTML='';return}
 document.querySelectorAll('.tfbox').forEach(function(b){b.innerHTML=''});
 var h='<div style="display:flex;gap:6px;margin-top:8px"><button class="btn ghost" data-x="m">🔖 '+t('mk')+'</button><button class="btn ghost" data-x="c">'+t('copy')+'</button></div><div class="tf" id="tfx" style="display:none"></div>';
-box.innerHTML=h;st.last={s:s,a:a};save();
-box.onclick=function(ev){ev.stopPropagation();var x=ev.target.dataset.x;if(x==='m'){st.mark={s:s,a:a};save();toast(t('saved'));document.querySelectorAll('.ay.mark').forEach(function(z){z.classList.remove('mark')});e.classList.add('mark')}
+box.innerHTML=h;cur.tapped={s:s,a:a};box.onclick=function(ev){ev.stopPropagation();var x=ev.target.dataset.x;if(x==='m'){st.mark={s:s,a:a};save();toast(t('saved'));document.querySelectorAll('.ay.mark').forEach(function(z){z.classList.remove('mark')});e.classList.add('mark')}
 if(x==='c'){var tx=D.q[s-1][a-1]+' ﴿'+a+'﴾ ['+meta.surahs[s-1].en+' '+s+':'+a+']';(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(function(){toast('✓')},function(){})}}
 if(st.tafsir){var tf=$('#tfx',e);tf=e.querySelector('#tfx');tf.style.display='block';tf.innerHTML='…';(D.tf?Promise.resolve():load('tafsir.json').then(function(x){D.tf=x})).then(function(){tf.innerHTML='<small>'+t('tf')+' · '+(st.lang==='ar'?'التفسير الميسر':'Al-Tafsir al-Muyassar (Arabic)')+'</small>'+esc(D.tf[s-1][a-1])})}}
 function range(s,a,b){var h='';for(var i=a;i<=b;i++)h+=D.q[s-1][i-1]+' <span class="no">'+num(i)+'</span> ';return h}
@@ -75,8 +81,8 @@ $('#th').onclick=function(e){if(e.target.dataset.k){st.theme=e.target.dataset.k;
 $('#te').onclick=function(){st.en=!st.en;save();this.classList.toggle('on')};$('#tt').onclick=function(){st.tafsir=!st.tafsir;save();this.classList.toggle('on')};$('#ab').onclick=function(){go('about')}}
 function about(){var v=$('#view'),ar=st.lang==='ar';v.innerHTML='<div class="card"><h3>'+t('app')+'</h3><p class="note">'+(ar?'مصحف كامل (١١٤ سورة، ٦٢٣٦ آية) يعمل بدون إنترنت، مع أرقام الآيات والصفحات (٦٠٤ صفحة) والأجزاء.':'The full Quran (114 surahs, 6,236 verses) that works offline, with verse numbers, mushaf pages (604) and juz.')+'</p></div><div class="card note"><b>'+(ar?'المصادر':'Sources')+'</b><ul><li>'+(ar?'نص القرآن بالرسم العثماني: Quran.com API (حقل text_uthmani)، وتمت مطابقته مع نص Tanzil عبر AlQuran.cloud (quran-uthmani) على مستوى الحروف لجميع الآيات.':'Quran text (Uthmani script): Quran.com API (text_uthmani), cross-checked letter by letter against the Tanzil-based text on AlQuran.cloud (quran-uthmani) for every verse.')+'</li><li>'+(ar?'التفسير: «التفسير الميسر» (مجمع الملك فهد لطباعة المصحف الشريف) عبر AlQuran.cloud (ar.muyassar).':'Tafsir: Al-Tafsir al-Muyassar (King Fahd Quran Printing Complex), via AlQuran.cloud (ar.muyassar). Arabic only.')+'</li><li>'+(ar?'الترجمة الإنجليزية: Marmaduke Pickthall، «The Meaning of the Glorious Koran» (١٩٣٠)، عبر AlQuran.cloud (en.pickthall).':'English translation: Marmaduke Pickthall, "The Meaning of the Glorious Koran" (1930), via AlQuran.cloud (en.pickthall).')+'</li><li>'+(ar?'أرقام الصفحات والأجزاء: ترقيم مصحف المدينة (٦٠٤ صفحة) من AlQuran.cloud.':'Page and juz numbering: Madinah mushaf (604 pages), from AlQuran.cloud.')+'</li><li>'+(ar?'الأدعية: آيات من المصحف نفسه (الاستخراج آلي من نص القرآن)، والعناوين للتوضيح فقط.':'Duas: verses taken directly from the Quran text above; headings are only for navigation.')+'</li></ul></div>'+foot()}
 $('#btnBack').onclick=function(){if(page==='surah'||page==='khatm'||page==='about')go(page==='about'?'settings':'home');else go('index')};
-$('#btnMark').onclick=function(){if(cur&&st.last){st.mark={s:st.last.s,a:st.last.a};save();toast(t('saved'));go('surah',{s:cur.s,a:st.mark.a})}};
+$('#btnMark').onclick=function(){if(cur&&cur.p){var tp=cur.tapped||{s:cur.s,a:cur.a};st.mark={s:tp.s,a:tp.a};save();toast(t('saved'));showPage(cur.p,tp)}};
 apply();
 fetch('meta.json').then(function(r){return r.json()}).then(function(m){meta=m;nav();go('home')});
-if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
+if('serviceWorker' in navigator){var hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadC)location.reload()});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
 })();
