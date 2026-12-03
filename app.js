@@ -106,7 +106,7 @@ function d(){if(done)return;done=true;clearTimeout(tm);w.classList.add('off');se
 var h=$('#whint'),sk=$('#wskip');if(sk)sk.onclick=function(e){e.stopPropagation();if(aud)try{aud.pause()}catch(x){};d()};
 w.onclick=function(){if(done||aud)return;clearTimeout(tm);if(!url){d();return}
 aud=new Audio(url);aud.onended=function(){setTimeout(d,500)};if(h)h.textContent='🔊';
-var p=aud.play();if(p&&p.catch)p.catch(function(){d()});tm=setTimeout(d,7000)};
+var p=aud.play();if(p&&p.catch)p.catch(function(){d()});tm=setTimeout(d,12000)};
 tm=setTimeout(function(){if(!aud)d()},12000)})();
 fetch('meta.json').then(function(r){return r.json()}).then(function(m){meta=m;nav();go('home')});
 if('serviceWorker' in navigator){var hadC=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadC)location.reload()});window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
