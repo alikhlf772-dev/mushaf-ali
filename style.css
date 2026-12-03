@@ -1,3 +1,4 @@
+@font-face{font-family:'AmiriQ';src:url(AmiriQuran.ttf) format('truetype');font-display:swap}
 :root{--bg:#0b0709;--card:#17101a;--card2:#201524;--tx:#f4e9ef;--mut:#a68c9a;--acc:#ff4f8b;--acc2:#ff8fb5;--line:#2c1d33;--fs:30px}
 body[data-theme=night]{--bg:#000;--card:#0d0a0e;--card2:#150f17;--line:#1d141f}
 body[data-theme=light]{--bg:#fff7f9;--card:#ffffff;--card2:#ffe9f0;--tx:#2a1620;--mut:#7d6070;--acc:#d6245f;--acc2:#e0457d;--line:#f2cfdc}
@@ -68,3 +69,32 @@ input[type=search],input[type=text]{width:100%;padding:12px 14px;border-radius:1
 #juzmsg{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.78);align-items:center;justify-content:center;padding:24px}
 .jbox{background:var(--card);border:1px solid var(--acc);border-radius:18px;padding:26px 22px;text-align:center;max-width:340px;width:100%}
 .j1{font-size:24px;color:var(--acc);font-weight:700}.j2{font-size:18px;margin:14px 0 18px}
+
+.ar,.mp,.sbn,.bsm{font-family:'AmiriQ','Amiri Quran','Amiri','Scheherazade New','Traditional Arabic','Geeza Pro',serif}
+body.rd{padding-bottom:0;overflow:hidden}
+body.rd #nav{display:none}
+body.rd.navon #nav{display:flex}
+body.rd #view{position:fixed;top:calc(52px + env(safe-area-inset-top));left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom));max-width:none;margin:0;padding:0 6px;display:flex;flex-direction:column}
+body.rd.navon #view{bottom:calc(110px + env(safe-area-inset-bottom))}
+body.rd #pager{bottom:env(safe-area-inset-bottom);padding:5px 10px;height:calc(52px + env(safe-area-inset-bottom))}
+body.rd.navon #pager{bottom:calc(58px + env(safe-area-inset-bottom))}
+.hl{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mut);padding:3px 8px;border-bottom:1px solid var(--line)}
+.hl b{color:var(--acc);font-size:13px}
+#mw{flex:1;min-height:0;overflow:hidden;position:relative;margin-top:4px}
+#mw.cen{display:flex;align-items:center}
+.mp{width:100%;font-size:26px;--lh:1.9;direction:rtl}
+.mt{text-align:justify;text-align-last:justify;line-height:var(--lh);padding:0 4px}
+.mt.endl{text-align-last:center}
+.mp .ay{cursor:pointer}.mp .ay.mark{background:rgba(255,79,139,.13);border-radius:6px}.mp .ay.sel{background:rgba(255,143,181,.2);border-radius:6px}
+.mp .no{font-size:.5em;min-width:1.5em;height:1.5em;margin:0 .15em;border-width:1px}
+.sb{text-align:center;margin:.2em 0;padding:.12em .3em;border:1.5px solid var(--acc);border-radius:.4em;background:var(--card2);line-height:1.3}
+.sbn{font-size:1.1em;color:var(--acc);line-height:1.35}.sbm{font-size:.4em;color:var(--mut);font-family:sans-serif;line-height:1.6;padding-bottom:.3em}
+.mp .bsm{font-size:1em;margin:.1em 0;line-height:1.5}
+body.rd .foot{margin:1px 0 2px;font-size:11px;line-height:12px}
+#sheet{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:62vh;overflow:auto;background:var(--card);border-top:2px solid var(--acc);border-radius:18px 18px 0 0;padding:12px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.5)}
+#sheet .sh{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#sheet .sh .btn{padding:6px 10px;font-size:13px}
+#sheet .sar{font-size:26px;line-height:2}
+
+#title,.hl span,.row .nm b,.strip,.surahhead .a{font-family:'AmiriQ','Amiri',serif}
+.hl span{font-size:13px}
