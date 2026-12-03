@@ -43,7 +43,7 @@ function typ(m){return st.lang==='ar'?(m.t==='Meccan'?'مكية':'مدنية'):(
 function ayHtml(s,i){var q=D.q[s-1][i-1],isM=st.mark&&st.mark.s===s&&st.mark.a===i;
 return '<div class="ay'+(isM?' mark':'')+'" data-s="'+s+'" data-a="'+i+'" id="a'+s+'_'+i+'"><div class="ar">'+q+'<span class="no">'+num(i)+'</span></div>'+(st.en?'<div class="en">'+esc(D.en[s-1][i-1])+'</div>':'')+'<div class="tfbox"></div></div>'}
 function surah(s,a){needAll().then(function(){showPage(pageOf(s,a||1),{s:s,a:a||1})})}
-function pagerHtml(){var p=cur.p;return '<button class="btn ghost" id="pp"'+(p<=1?' disabled':'')+'>›</button><button class="pgn" id="pj">'+t('page')+' '+num(p)+' / '+num(604)+'</button><button class="btn" id="pn">‹</button>'}
+function pagerHtml(){var p=cur.p;return '<button class="btn ghost" id="pp"'+(p<=1?' disabled':'')+'>‹</button><button class="pgn" id="pj">'+t('page')+' '+num(p)+' / '+num(604)+'</button><button class="btn" id="pn">›</button>'}
 function showPage(p,focus){cur={p:p};var v=$('#view'),R=pageRange(p),f=R[0];cur.s=f[0];cur.a=f[1];page='surah';nav();$('#btnMark').style.visibility='visible';$('#btnBack').textContent='‹';
 var m0=meta.surahs[f[0]-1],j=juzOf(f[0],f[1]);
 var h='<div class="strip"><b>'+sn(f[0])+'</b> · '+(st.lang==='ar'?'رقم ':'No. ')+num(f[0])+' · '+num(m0.c)+' '+t('ayas')+' · '+typ(m0)+' · '+t('juzW')+' '+num(j)+'</div>';
