@@ -110,3 +110,14 @@ body.rd .foot{margin:1px 0 2px;font-size:11px;line-height:12px}
 .sb{height:calc(var(--lp)*2);margin:0;padding:0 .3em;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
 .sbn{line-height:1.2;font-size:1em}.sbm{padding:0;line-height:1.4}
 .mp .bsm{height:var(--lp);margin:0;line-height:var(--lp);font-size:.9em;white-space:nowrap;overflow:hidden}
+
+body[data-theme=blue]{--bg:#05080f;--card:#0c1220;--card2:#121b30;--tx:#e8f0fb;--mut:#8a9bb5;--acc:#4da3ff;--acc2:#8cc4ff;--line:#1a2742}
+body[data-theme=beige]{--bg:#0c0a07;--card:#16120c;--card2:#201a11;--tx:#f3ead8;--mut:#a69880;--acc:#d9b97a;--acc2:#e8d3a4;--line:#2b2418}
+body[data-theme=blue] .btn,body[data-theme=beige] .btn,body[data-theme=beige] .tabs button.on,body[data-theme=beige] .chips button.on,body[data-theme=beige] #toast{color:#0c0a07}
+body[data-theme=blue] .btn.ghost,body[data-theme=beige] .btn.ghost{color:var(--acc2)}
+body[data-theme=beige] .btn.ghost{color:var(--acc2)}
+#welcome{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .6s;text-align:center;padding:24px}
+#welcome.off{opacity:0;pointer-events:none}
+#welcome .w1{font-family:'AmiriQ','Amiri',serif;font-size:34px;color:var(--acc);line-height:1.6}
+#welcome .w2{font-family:'AmiriQ','Amiri',serif;font-size:22px;color:var(--acc2)}
+html{background:transparent}
