@@ -121,3 +121,7 @@ body[data-theme=beige] .btn.ghost{color:var(--acc2)}
 #welcome .w1{font-family:'AmiriQ','Amiri',serif;font-size:34px;color:var(--acc);line-height:1.6}
 #welcome .w2{font-family:'AmiriQ','Amiri',serif;font-size:22px;color:var(--acc2)}
 html{background:transparent}
+
+#welcome .w3{font-size:15px;color:var(--mut);margin-top:10px;animation:wp 1.6s ease-in-out infinite}
+#welcome .w4{position:absolute;bottom:calc(40px + env(safe-area-inset-bottom));background:var(--card2);color:var(--acc2);border:1px solid var(--line);border-radius:20px;padding:10px 28px;font-size:15px}
+@keyframes wp{50%{opacity:.35}}
