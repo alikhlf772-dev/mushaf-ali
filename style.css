@@ -131,3 +131,7 @@ html{background:transparent}
 .no.n3{font-size:calc(var(--fs)*.34)}
 .mp .no.n3{min-width:2.43em;height:2.43em}
 .mp .no.n3{padding-top:.18em}
+
+.kd{font-family:'AmiriQ','Amiri',serif;font-size:calc(var(--fs) * .95);line-height:2.3;text-align:justify;direction:rtl;padding:16px 14px;word-spacing:.12em}
+.kd .rd2{color:var(--acc)}.kd .ks{color:var(--acc2);margin:0 .3em}
+.kd .kl{margin-top:.8em;text-align:center}
